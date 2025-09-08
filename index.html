@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="icon" href="WhatsApp Image 2025-09-06 at 14.24.59_466f2aaf.jpg" type="image/x-icon">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EduPath</title>
+<style>
+* { box-sizing:border-box; margin:0; padding:0; font-family:'Poppins', sans-serif; }
+body { background:#a8d0e6; min-height:100vh; color:#333; }
+h1,h2,h3 { margin-bottom:10px; }
+button { cursor:pointer; border:none; border-radius:8px; padding:10px 15px; font-size:14px; transition:0.3s; }
+button:hover { opacity:0.9; }
+.screen { display:none; padding:20px; min-height:100vh; background: url('https://images.unsplash.com/photo-1581092795363-cd68d4e558fa?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=MnwxfDB8MXxyYW5kb218MHx8cGFzdGVsJTIwYmx1ZXxlbnwwfHx8fDE2OTMxNzY4Njk&ixlib=rb-4.0.3&q=80&w=1080') no-repeat center/cover; background-size:cover; }
+.active { display:block; }
+.card { background: rgba(255,255,255,0.9); padding:15px; margin-bottom:15px; border-radius:10px; box-shadow:0 2px 5px rgba(0,0,0,0.2);}
+input, select, textarea { padding:10px; border-radius:8px; border:1px solid #ccc; width:100%; margin-bottom:15px; }
+header { background: rgba(77,166,255,0.9); color:white; text-align:center; padding:20px; font-size:22px; font-weight:bold; border-radius:10px; margin-bottom:15px; }
+.nav-buttons { display:flex; justify-content:space-around; flex-wrap:wrap; margin-bottom:15px; }
+.nav-buttons button { flex:1; margin:5px; background:#4da6ff; color:white; }
+.small-btn { background:#4da6ff; color:white; margin-top:10px; }
+.back-btn { background:#ff7f50; color:white; margin-top:10px; }
+.progress { margin-bottom:15px; font-weight:bold; }
+textarea { width:100%; resize:none; }
+@media(max-width:768px){ .nav-buttons { flex-direction:column; } }
+</style>
+</head>
+<body>
+
+<!-- Splash Screen -->
+<div id="splash" class="screen active" style="display:flex;justify-content:center;align-items:center;flex-direction:column;text-align:center;">
+  <h1 style="font-size:36px;color:#fff;margin-bottom:10px;">Welcome to EduPath</h1>
+  <p style="font-size:18px;color:#f0f8ff;margin-bottom:30px;">Your all-in-one guide for College, Competitions & Interview Prep</p>
+  <button style="background:#4da6ff;color:white;padding:15px 30px;font-size:18px;border:none;border-radius:12px;box-shadow:0 4px 8px rgba(0,0,0,0.2);" onclick="showScreen('loginSignup')">Get Started</button>
+</div>
+
+<!-- Login / Sign Up Choice -->
+<div id="loginSignup" class="screen">
+  <h2>Welcome to EduPath</h2>
+  <div class="nav-buttons">
+    <button class="small-btn" onclick="showScreen('login')">Login</button>
+    <button class="small-btn" onclick="showScreen('signup')">Sign Up</button>
+  </div>
+  <button class="back-btn" onclick="showScreen('splash')">Back</button>
+</div>
+
+<!-- Login -->
+<div id="login" class="screen">
+  <h2>Login</h2>
+  <input type="email" id="loginEmail" placeholder="Email">
+  <input type="password" id="loginPassword" placeholder="Password">
+  <button class="small-btn" onclick="loginUser()">Login</button>
+  <button class="back-btn" onclick="showScreen('loginSignup')">Back</button>
+</div>
+
+<!-- Sign Up -->
+<div id="signup" class="screen">
+  <h2>Sign Up</h2>
+  <input type="text" id="signupName" placeholder="Name">
+  <input type="email" id="signupEmail" placeholder="Email">
+  <input type="password" id="signupPassword" placeholder="Password">
+  <button class="small-btn" onclick="signupUser()">Sign Up</button>
+  <button class="back-btn" onclick="showScreen('loginSignup')">Back</button>
+</div>
+
+<!-- Profile Setup -->
+<div id="profileSetup" class="screen">
+  <h2>Profile Setup</h2>
+  <input type="text" id="profileName" placeholder="Name">
+  <input type="number" id="profileAge" placeholder="Age">
+  <input type="text" id="profileEducation" placeholder="Education Level">
+  <input type="text" id="profileAddress" placeholder="Address">
+  <input type="text" id="profileMobile" placeholder="Mobile No">
+  <input type="email" id="profileEmail" placeholder="Email">
+  <input type="text" id="profileStream" placeholder="Subject Stream in 12th">
+  <input type="text" id="profileFather" placeholder="Father Details">
+  <input type="text" id="profileMother" placeholder="Mother Details">
+  <button class="small-btn" onclick="showScreen('home')">Go to Home</button>
+</div>
+
+<!-- Home Page -->
+<div id="home" class="screen">
+  <header>EduPath</header>
+  <div class="nav-buttons">
+    <button class="small-btn" onclick="showScreen('collegeDecision')">College Guidance</button>
+    <button class="small-btn" onclick="showScreen('competitions')">Competitions</button>
+    <button class="small-btn" onclick="showScreen('interviewPrep')">Interview Prep</button>
+  </div>
+</div>
+
+<!-- College Guidance Decision -->
+<div id="collegeDecision" class="screen">
+  <h2>Have you decided your path?</h2>
+  <button class="small-btn" onclick="showScreen('courseList')">I have decided</button>
+  <button class="small-btn" onclick="showScreen('courseQuiz')">Need Suggestions</button>
+  <button class="back-btn" onclick="showScreen('home')">Back</button>
+</div>
+
+<!-- Course List (Decided Path) -->
+<div id="courseList" class="screen">
+  <h2>Select your course</h2>
+  <div class="card"><button class="small-btn" onclick="showScreen('collegeList')">B.Tech</button></div>
+  <div class="card"><button class="small-btn" onclick="showScreen('collegeList')">B.Com</button></div>
+  <div class="card"><button class="small-btn" onclick="showScreen('collegeList')">BBA</button></div>
+  <button class="back-btn" onclick="showScreen('collegeDecision')">Back</button>
+</div>
+
+<!-- Course Quiz (Need Suggestions) -->
+<div id="courseQuiz" class="screen">
+  <h2>Answer a few questions</h2>
+  <div class="progress">Question 1 of 2</div>
+  <p>1. Do you like math & logic?</p>
+  <select id="q1">
+    <option value="">Select</option>
+    <option value="yes">Yes</option>
+    <option value="no">No</option>
+  </select>
+  <div class="progress">Question 2 of 2</div>
+  <p>2. Do you prefer management & business?</p>
+  <select id="q2">
+    <option value="">Select</option>
+    <option value="yes">Yes</option>
+    <option value="no">No</option>
+  </select>
+  <button class="small-btn" onclick="showSuggestions()">Get Suggestions</button>
+  <button class="back-btn" onclick="showScreen('collegeDecision')">Back</button>
+</div>
+
+<!-- Course Suggestions -->
+<div id="courseSuggestions" class="screen">
+  <h2>Suggested Courses</h2>
+  <div class="card"><button class="small-btn" onclick="showScreen('collegeList')">B.Tech</button></div>
+  <div class="card"><button class="small-btn" onclick="showScreen('collegeList')">BBA</button></div>
+  <button class="small-btn" onclick="showScreen('courseQuiz')">Retake Quiz</button>
+  <button class="back-btn" onclick="showScreen('collegeDecision')">Back</button>
+</div>
+
+<!-- College List -->
+<div id="collegeList" class="screen">
+  <h2>Colleges offering selected course</h2>
+  <div class="card"><button class="small-btn" onclick="showScreen('collegeInfo')">Government College A</button></div>
+  <div class="card"><button class="small-btn" onclick="showScreen('collegeInfo')">Government College B</button></div>
+  <button class="back-btn" onclick="showScreen('courseList')">Back</button>
+</div>
+
+<!-- College Info -->
+<div id="collegeInfo" class="screen">
+  <h2>College Details</h2>
+  <p>Location: City X</p>
+  <p>Courses offered: B.Tech</p>
+  <button class="small-btn" onclick="window.open('https://www.examplecollege.com','_blank')">Go to Official Website</button>
+  <button class="back-btn" onclick="showScreen('collegeList')">Back</button>
+</div>
+
+<!-- Competitions -->
+<div id="competitions" class="screen">
+  <h2>Competitions Around You</h2>
+  <div class="card"><strong>Hackathon 2025</strong><br>Organizer: Tech Club<br><button class="small-btn">Register</button></div>
+  <div class="card"><strong>Math Challenge</strong><br>Organizer: Edu Foundation<br><button class="small-btn">Register</button></div>
+  <button class="back-btn" onclick="showScreen('home')">Back</button>
+</div>
+
+<!-- Interview Prep -->
+<div id="interviewPrep" class="screen">
+  <h2>Interview Prep Options</h2>
+  <div class="card"><button class="small-btn" onclick="showScreen('aptitudeSample')">Aptitude</button></div>
+  <div class="card"><button class="small-btn" onclick="showScreen('codingSample')">Coding</button></div>
+  <div class="card"><button class="small-btn" onclick="showScreen('dailyTest')">Daily Test</button></div>
+  <div class="card"><button class="small-btn" onclick="showScreen('weeklyTest')">Weekly Test</button></div>
+  <div class="card"><button class="small-btn" onclick="showScreen('interviewPractice')">Interview Practice</button></div>
+  <button class="back-btn" onclick="showScreen('home')">Back</button>
+</div>
+
+<!-- Sample Aptitude Question -->
+<div id="aptitudeSample" class="screen">
+  <h2>Aptitude Question</h2>
+  <p>Q: 5 + 7 = ?</p>
+  <input type="text" placeholder="Answer">
+  <button class="small-btn" onclick="alert('Submitted!')">Submit</button>
+  <button class="back-btn" onclick="showScreen('interviewPrep')">Back</button>
+</div>
+
+<!-- Sample Coding Question -->
+<div id="codingSample" class="screen">
+  <h2>Coding Question</h2>
+  <p>Write a function to add two numbers.</p>
+  <textarea rows="4" cols="30" placeholder="Type code here..."></textarea><br>
+  <button class="small-btn" onclick="alert('Code Submitted!')">Submit</button>
+  <button class="back-btn" onclick="showScreen('interviewPrep')">Back</button>
+</div>
+
+<!-- Daily Test -->
+<div id="dailyTest" class="screen">
+  <h2>Daily Test</h2>
+  <h3>Aptitude:</h3>
+  <p>Q1: 10 + 15 = ?</p><input type="text" placeholder="Answer">
+  <h3>Coding:</h3>
+  <p>Write a function to multiply two numbers.</p><textarea rows="4" placeholder="Type code here..."></textarea><br>
+  <button class="small-btn" onclick="alert('Daily Test Submitted!')">Submit</button>
+  <button class="back-btn" onclick="showScreen('interviewPrep')">Back</button>
+</div>
+
+<!-- Weekly Test -->
+<div id="weeklyTest" class="screen">
+  <h2>Weekly Test</h2>
+  <h3>Aptitude:</h3>
+  <p>Q1: 20 - 5 = ?</p><input type="text" placeholder="Answer">
+  <h3>Coding:</h3>
+  <p>Write a function to reverse a string.</p><textarea rows="4" placeholder="Type code here..."></textarea>
+  <h3>Interview Practice:</h3>
+  <p>Sample Question: Tell me about yourself.</p><input type="text" placeholder="Answer here"><br>
+  <button class="small-btn" onclick="alert('Weekly Test Submitted!')">Submit</button>
+  <button class="back-btn" onclick="showScreen('interviewPrep')">Back</button>
+</div>
+
+<!-- Interview Practice -->
+<div id="interviewPractice" class="screen">
+  <h2>Interview Practice</h2>
+  <p>Prepare for interviews by answering common questions.</p>
+  <p>Q: What are your strengths?</p>
+  <input type="text" placeholder="Type answer...">
+  <button class="small-btn" onclick="alert('Answer Submitted!')">Submit</button>
+  <button class="back-btn" onclick="showScreen('interviewPrep')">Back</button>
+</div>
+
+<script>
+// Show screen function
+function showScreen(id){
+  const screens = document.querySelectorAll('.screen');
+  screens.forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+
+// In-memory users
+let users = [];
+function signupUser(){
+  let name = document.getElementById('signupName').value;
+  let email = document.getElementById('signupEmail').value;
+  let password = document.getElementById('signupPassword').value;
+  if(!name||!email||!password){ alert('Fill all fields'); return;}
+  users.push({name,email,password});
+  alert('Sign Up Successful! Please login.');
+  showScreen('login');
+}
+
+function loginUser(){
+  let email = document.getElementById('loginEmail').value;
+  let password = document.getElementById('loginPassword').value;
+  let user = users.find(u=>u.email===email && u.password===password);
+  if(user){ 
+    alert('Login Successful!');
+    showScreen('profileSetup');
+  } else {
+    alert('Invalid email or password!');
+  }
+}
+
+// College quiz suggestion
+function showSuggestions(){
+  let q1 = document.getElementById('q1').value;
+  let q2 = document.getElementById('q2').value;
+  if(!q1 || !q2){ alert('Answer all questions'); return; }
+  showScreen('courseSuggestions');
+}
+</script>
+
+</body>
+</html>
